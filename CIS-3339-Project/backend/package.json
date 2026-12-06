@@ -4,7 +4,8 @@
   "description": "Dataplatform backend API",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
+    "check:api": "node --test test/security.integration.test.js",
     "start": "node app.js",
     "db:init": "node db_init.js",
     "seed:demo-users": "node seed_demo_users.js"
@@ -27,6 +28,9 @@
   },
   "eslintConfig": {
     "root": true,
+    "parserOptions": {
+      "ecmaVersion": 2022
+    },
     "extends": [
       "prettier"
     ],

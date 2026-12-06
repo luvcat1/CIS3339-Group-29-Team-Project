@@ -27,12 +27,16 @@ router.post('/login', async (req, res) => {
     }
 
     const payload = {
-      name: user.name,
-      role: user.role
+      sub: user._id.toString(),
+      name: user.username,
+      role: user.role,
+      orgId: user.org.toString()
     };
 
     // token expires in 30 days. This is not best security practice but still demonstrates how JWT work
-    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '30d' });
+    const token = jwt.sign(payload, process.env.JWT_SECRET, {
+      expiresIn: '30d'
+    });
     res.json({ token });
   } catch (err) {
     res.status(500).send('Server error');
