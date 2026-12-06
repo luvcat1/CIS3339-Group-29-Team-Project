@@ -11,49 +11,25 @@ Install all dependencies.
 
     npm install
 
-### Before startup
-You need to setup a MongoDB database (can be local or remote).
+### Initialize the database
 
-Make sure you have a collection named 'org' in your database that contains at least one organization with the orgid listed in your environment variable (see below).
+Copy `.env.example` to `.env` and set `MONGO_URL`, `ORG_ID`, and `JWT_SECRET`.
+`ORG_ID` must be a 24-character MongoDB ObjectId. Then run:
 
-An example document inside the org collection in the DB could look like:
-```
-{
-    "_id" : ObjectId("64e0380b3cc28d087655693b"),
-    "name" : "Community Center"
-}
-```
+    npm run db:init
 
-The database must have an organization matching `ORG_ID`. To create the required
-course demo accounts for that organization, configure `.env` and run:
+The initializer creates the organization if it is missing, upserts the
+`admin` / `admin` editor and `user` / `user` viewer accounts with bcrypt-hashed
+passwords, and inserts stable sample clients, services, and events. One sample
+event includes an attendee. Re-running the command does not delete data or add
+duplicate sample records. Optional `SEED_VIEWER_*` and `SEED_EDITOR_*`
+environment variables can override the demo credentials.
 
-    npm run seed:demo-users
+The default accounts are for the course demonstration only. Do not reuse them
+for real users or production systems.
 
-This creates or resets `admin` / `admin` with the editor role and `user` / `user`
-with the viewer role. These credentials are for demonstration only. Never use
-them for real users or production systems.
-
-An example document inside the 'users' collection in the DB could look like:
-```
-{
-    "_id" : ObjectId("64e03e5e3cc28d0886756963"),
-    "username" : "marry",
-    "role" : "editor",
-    "password" : "$2b$10$Vt4jS2ORVImiuyhvAbS1DO8tnEUB0buUUadpFVoho6TfJXzKbRi8a",
-    "org" : ObjectId("64e0380b3cc28d087655693b")
-}
-```
-
-Copy `.env.example` to `.env` and set the following variables:
-
-    MONGO_URL=your private MongoDB connection string
-    PORT=3000
-    ORG_ID=the organization ObjectId in the database
-    JWT_SECRET=a long, randomly generated secret used to sign JWTs
-
-Do not commit `.env` or share a live MongoDB connection string in Canvas or
-other public submissions. Use a private secrets manager or deployment-host
-environment settings.
+For the full set of environment variables and deployment steps, see
+[../README.md](../README.md).
 
 ### Start the backend
 
