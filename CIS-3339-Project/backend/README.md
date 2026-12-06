@@ -2,6 +2,9 @@
 
 This implementation is for NodeJS based on [Express](https://expressjs.com/) and [MongoDB](https://www.mongodb.com/) and uses [mongoose](https://mongoosejs.com/) as the ODM.
 
+For end-to-end local and hosted deployment instructions, see
+[../README.md](../README.md).
+
 ## Project setup
 
 Install all dependencies.
@@ -21,7 +24,14 @@ An example document inside the org collection in the DB could look like:
 }
 ```
 
-The database also needs to contain users with hashed passwords and their role. We provide a sample script to create hashed passwords. Please read more about hased password with bcrypt https://heynode.com/blog/2020-04/salt-and-hash-passwords-bcrypt/. There should be at least one user with the viewer role and one with the editor role.
+The database must have an organization matching `ORG_ID`. To create the required
+course demo accounts for that organization, configure `.env` and run:
+
+    npm run seed:demo-users
+
+This creates or resets `admin` / `admin` with the editor role and `user` / `user`
+with the viewer role. These credentials are for demonstration only. Never use
+them for real users or production systems.
 
 An example document inside the 'users' collection in the DB could look like:
 ```
@@ -34,16 +44,20 @@ An example document inside the 'users' collection in the DB could look like:
 }
 ```
 
-Setup a .env file with the following variables: MONGO_URL, PORT, ORG_ID and JWT_SECRET
+Copy `.env.example` to `.env` and set the following variables:
 
-    MONGO_URL= that is the Mongo URL connection string
-    PORT= e.g.3000
-    ORG_ID = that is the orgid
-    JWT_SECRET=this can be a randomly generated string. It is used to verify JWT tokens
+    MONGO_URL=your private MongoDB connection string
+    PORT=3000
+    ORG_ID=the organization ObjectId in the database
+    JWT_SECRET=a long, randomly generated secret used to sign JWTs
 
-### Compiles and hot-reloads for development
+Do not commit `.env` or share a live MongoDB connection string in Canvas or
+other public submissions. Use a private secrets manager or deployment-host
+environment settings.
 
-To start up the backend for devlopment run:
+### Start the backend
+
+To start the backend for development, run:
 
     npm start
 

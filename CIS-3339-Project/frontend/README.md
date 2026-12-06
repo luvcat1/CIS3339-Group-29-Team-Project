@@ -5,6 +5,9 @@ For form validation [Vuelidate](https://vuelidate-next.netlify.app/) is used.
 
 State management is done via [Pinia](https://pinia.vuejs.org/).
 
+For end-to-end local and hosted deployment instructions, see
+[../README.md](../README.md).
+
 ## Project setup
 
     npm install
@@ -12,7 +15,7 @@ State management is done via [Pinia](https://pinia.vuejs.org/).
 ### Before startup
 You need to either have a local backend running and or use a cloud deployed backend.
 
-Setup a .env file with following variables, e.g.:
+Copy `.env.example` to `.env` and set the API base URL:
 
     VITE_ROOT_API=http://localhost:3000
 
